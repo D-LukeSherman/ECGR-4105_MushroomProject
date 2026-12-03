@@ -1,0 +1,65 @@
+2026-12-03 15:33:56,126 Run folder: C:\Users\secre\Documents\UNCC\Classes\Machine Learning\ECGR-4105_MushroomProject\results\efficientnet_finetuned\20261203-1533_baseline
+2026-12-03 15:33:56,127 Device: cuda (NVIDIA GeForce RTX 4060), torch 2.15.0+cu134
+2026-12-03 15:33:56,127 Config: {'name': 'baseline', 'batch_size': 64, 'dropout': 0.2, 'phase1_epochs': 2, 'phase2_epochs': 8, 'head_lr': 0.001, 'backbone_lr': 0.0001, 'weight_decay': 0.0001, 'patience': 3, 'workers': 4, 'seed': 42, 'smoke': False}
+2026-12-03 15:33:56,153 Images: {'train': 10000, 'monitor': 3000, 'val': 13914, 'test': 13915}
+2026-12-03 15:33:56,153 Transforms: train Compose(
+      RandomResizedCrop(size=(224, 224), scale=(0.6, 1.0), ratio=(0.75, 1.3333333333333333), interpolation=bilinear, antialias=True)
+      RandomHorizontalFlip(p=0.5)
+      ColorJitter(brightness=(0.8, 1.2), contrast=(0.8, 1.2), saturation=(0.8, 1.2), hue=(-0.02, 0.02))
+      ToDtype(scale=True)
+      Normalize(mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225], inplace=False)
+)
+eval Compose(
+      ToDtype(scale=True)
+      Normalize(mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225], inplace=False)
+)
+2026-12-03 15:33:56,454 Phase 1 parameters: total 4,010,110, trainable 2,562
+2026-12-03 15:34:39,175 [epoch 1 val] eval mode: model.training=False, grad_enabled=False
+2026-12-03 15:34:50,870 epoch 1 (phase 1) lr backbone 0.00e+00 head 1.00e-03 | train loss 0.5374 acc 0.7313 | val loss 0.6054 (balanced 0.5203) acc 0.6890 P 0.3388 R 0.8311 F1 0.4814 BA 0.7451 | 54.4 s (train 42.7 s)
+2026-12-03 15:35:06,572 [epoch 2 val] eval mode: model.training=False, grad_enabled=False
+2026-12-03 15:35:08,633 epoch 2 (phase 1) lr backbone 0.00e+00 head 1.00e-03 | train loss 0.4764 acc 0.7758 | val loss 0.4866 (balanced 0.4946) acc 0.7697 P 0.4086 R 0.7294 F1 0.5238 BA 0.7538 | 17.7 s (train 15.6 s)
+2026-12-03 15:35:08,708 Phase 1 check: backbone BatchNorm statistics unchanged
+2026-12-03 15:35:08,764 Phase 2 parameters: total 4,010,110, trainable 4,010,110
+2026-12-03 15:35:57,176 [epoch 3 val] eval mode: model.training=False, grad_enabled=False
+2026-12-03 15:35:59,152 epoch 3 (phase 2) lr backbone 1.00e-04 head 1.00e-03 | train loss 0.4902 acc 0.7558 | val loss 0.5534 (balanced 0.4691) acc 0.7287 P 0.3764 R 0.8560 F1 0.5229 BA 0.7790 | 50.4 s (train 48.4 s)
+2026-12-03 15:36:17,199 [epoch 4 val] eval mode: model.training=False, grad_enabled=False
+2026-12-03 15:36:19,236 epoch 4 (phase 2) lr backbone 9.62e-05 head 9.62e-04 | train loss 0.3603 acc 0.8369 | val loss 0.4945 (balanced 0.4357) acc 0.7803 P 0.4320 R 0.8407 F1 0.5707 BA 0.8042 | 20.0 s (train 18.0 s)
+2026-12-03 15:36:39,547 [epoch 5 val] eval mode: model.training=False, grad_enabled=False
+2026-12-03 15:36:41,570 epoch 5 (phase 2) lr backbone 8.54e-05 head 8.54e-04 | train loss 0.2902 acc 0.8710 | val loss 0.4804 (balanced 0.4199) acc 0.7907 P 0.4466 R 0.8580 F1 0.5874 BA 0.8172 | 22.3 s (train 20.3 s)
+2026-12-03 15:36:59,440 [epoch 6 val] eval mode: model.training=False, grad_enabled=False
+2026-12-03 15:37:01,472 epoch 6 (phase 2) lr backbone 6.92e-05 head 6.92e-04 | train loss 0.2362 acc 0.9005 | val loss 0.4573 (balanced 0.4157) acc 0.8103 P 0.4741 R 0.8445 F1 0.6073 BA 0.8238 | 19.9 s (train 17.8 s)
+2026-12-03 15:37:19,876 [epoch 7 val] eval mode: model.training=False, grad_enabled=False
+2026-12-03 15:37:21,855 epoch 7 (phase 2) lr backbone 5.01e-05 head 5.01e-04 | train loss 0.1983 acc 0.9183 | val loss 0.4832 (balanced 0.4267) acc 0.8023 P 0.4622 R 0.8445 F1 0.5974 BA 0.8190 | 20.3 s (train 18.3 s)
+2026-12-03 15:37:40,779 [epoch 8 val] eval mode: model.training=False, grad_enabled=False
+2026-12-03 15:37:42,805 epoch 8 (phase 2) lr backbone 3.10e-05 head 3.10e-04 | train loss 0.1736 acc 0.9282 | val loss 0.4649 (balanced 0.4302) acc 0.8160 P 0.4826 R 0.8234 F1 0.6085 BA 0.8189 | 20.9 s (train 18.9 s)
+2026-12-03 15:38:01,558 [epoch 9 val] eval mode: model.training=False, grad_enabled=False
+2026-12-03 15:38:03,565 epoch 9 (phase 2) lr backbone 1.47e-05 head 1.47e-04 | train loss 0.1553 acc 0.9389 | val loss 0.5177 (balanced 0.4449) acc 0.8047 P 0.4663 R 0.8637 F1 0.6057 BA 0.8280 | 20.8 s (train 18.8 s)
+2026-12-03 15:38:22,095 [epoch 10 val] eval mode: model.training=False, grad_enabled=False
+2026-12-03 15:38:24,172 epoch 10 (phase 2) lr backbone 3.85e-06 head 3.85e-05 | train loss 0.1501 acc 0.9415 | val loss 0.5339 (balanced 0.4455) acc 0.7987 P 0.4582 R 0.8733 F1 0.6011 BA 0.8281 | 20.6 s (train 18.5 s)
+2026-12-03 15:38:27,024 Loaded best.pt (epoch 10)
+2026-12-03 15:38:27,026 [full val] eval mode: model.training=False, grad_enabled=False
+2026-12-03 15:39:01,688 Threshold 0.9999 chosen on validation by rule: max recall with precision >= 0.95, at least 50 images predicted edible
+2026-12-03 15:39:01,707 val @ chosen threshold 0.9999: P 0.9516 R 0.0732 F1 0.1359 BA 0.5362 acc 0.8383 (186 called edible)
+2026-12-03 15:39:01,707 val @ default threshold 0.5000: P 0.4612 R 0.8470 F1 0.5972 BA 0.8194 acc 0.8014 (4441 called edible)
+2026-12-03 15:39:03,088 [full test] eval mode: model.training=False, grad_enabled=False
+2026-12-03 15:39:38,929 test @ chosen threshold 0.9999: P 0.9435 R 0.0691 F1 0.1287 BA 0.5341 acc 0.8375 (177 called edible)
+2026-12-03 15:39:38,930 test @ default threshold 0.5000: P 0.4647 R 0.8457 F1 0.5998 BA 0.8204 acc 0.8039 (4401 called edible)
+2026-12-03 15:39:38,953 Per-category predictions:
+split threshold_name  threshold             category  images  called_edible  called_not_edible  fraction_called_edible
+  val         chosen    0.99992               edible    2418            177               2241                0.073201
+  val         chosen    0.99992 conditionally_edible    8259              8               8251                0.000969
+  val         chosen    0.99992            poisonous    3071              1               3070                0.000326
+  val         chosen    0.99992               deadly     166              0                166                0.000000
+  val        default    0.50000               edible    2418           2048                370                0.846981
+  val        default    0.50000 conditionally_edible    8259           1999               6260                0.242039
+  val        default    0.50000            poisonous    3071            367               2704                0.119505
+  val        default    0.50000               deadly     166             27                139                0.162651
+ test         chosen    0.99992               edible    2418            167               2251                0.069065
+ test         chosen    0.99992 conditionally_edible    8259             10               8249                0.001211
+ test         chosen    0.99992            poisonous    3071              0               3071                0.000000
+ test         chosen    0.99992               deadly     167              0                167                0.000000
+ test        default    0.50000               edible    2418           2045                373                0.845740
+ test        default    0.50000 conditionally_edible    8259           1986               6273                0.240465
+ test        default    0.50000            poisonous    3071            349               2722                0.113644
+ test        default    0.50000               deadly     167             21                146                0.125749
+2026-12-03 15:39:40,663 Done. Trained 4.5 minutes; outputs in C:\Users\secre\Documents\UNCC\Classes\Machine Learning\ECGR-4105_MushroomProject\results\efficientnet_finetuned\20261203-1533_baseline
