@@ -1,0 +1,59 @@
+2026-12-03 16:59:15,623 Run folder: C:\Users\secre\Documents\UNCC\Classes\Machine Learning\ECGR-4105_MushroomProject\results\efficientnet_4class\20261203-1659_4class
+2026-12-03 16:59:15,623 Device: cuda (NVIDIA GeForce RTX 4060), torch 2.15.0+cu134
+2026-12-03 16:59:15,623 Config: {'name': '4class', 'batch_size': 64, 'dropout': 0.2, 'phase1_epochs': 2, 'phase2_epochs': 8, 'head_lr': 0.001, 'backbone_lr': 0.0001, 'weight_decay': 0.0001, 'patience': 3, 'workers': 4, 'seed': 42, 'smoke': False}
+2026-12-03 16:59:15,651 train class counts (10000 images): {'edible': 5000, 'conditionally_edible': 2111, 'poisonous': 2111, 'deadly': 778}
+2026-12-03 16:59:15,655 monitor class counts (3000 images): {'edible': 521, 'conditionally_edible': 1781, 'poisonous': 662, 'deadly': 36}
+2026-12-03 16:59:15,659 val class counts (13914 images): {'edible': 2418, 'conditionally_edible': 8259, 'poisonous': 3071, 'deadly': 166}
+2026-12-03 16:59:15,663 test class counts (13915 images): {'edible': 2418, 'conditionally_edible': 8259, 'poisonous': 3071, 'deadly': 167}
+2026-12-03 16:59:15,663 Loss class weights (1/train count, mean 1): {'edible': 0.3288, 'conditionally_edible': 0.7789, 'poisonous': 0.7789, 'deadly': 2.1134}
+2026-12-03 16:59:15,988 Phase 1 parameters: {'total': 4012672, 'trainable': 5124}
+2026-12-03 16:59:57,241 [epoch 1 val] eval mode: model.training=False, grad_enabled=False
+2026-12-03 17:00:07,444 epoch 1 (phase 1) lr backbone 0.00e+00 head 1.00e-03 | train loss 0.8876 acc4 0.6070 | val loss 0.7499 (balanced 0.7948) acc4 0.6977 macro R 0.6944 | edible P 0.4183 R 0.7025 F1 0.5244 BA 0.7486 | 51.5 s (train 41.2 s)
+2026-12-03 17:00:20,067 [epoch 2 val] eval mode: model.training=False, grad_enabled=False
+2026-12-03 17:00:21,885 epoch 2 (phase 1) lr backbone 0.00e+00 head 1.00e-03 | train loss 0.7354 acc4 0.6778 | val loss 0.6717 (balanced 0.7204) acc4 0.7410 macro R 0.7365 | edible P 0.5089 R 0.6065 F1 0.5534 BA 0.7417 | 14.4 s (train 12.6 s)
+2026-12-03 17:00:21,903 Phase 1 check: backbone BatchNorm statistics unchanged
+2026-12-03 17:00:21,946 Phase 2 parameters: {'total': 4012672, 'trainable': 4012672}
+2026-12-03 17:01:10,273 [epoch 3 val] eval mode: model.training=False, grad_enabled=False
+2026-12-03 17:01:12,429 epoch 3 (phase 2) lr backbone 1.00e-04 head 1.00e-03 | train loss 0.7485 acc4 0.6501 | val loss 0.7247 (balanced 0.6824) acc4 0.6947 macro R 0.7513 | edible P 0.4465 R 0.7294 F1 0.5539 BA 0.7697 | 50.5 s (train 48.3 s)
+2026-12-03 17:01:33,944 [epoch 4 val] eval mode: model.training=False, grad_enabled=False
+2026-12-03 17:01:36,030 epoch 4 (phase 2) lr backbone 9.62e-05 head 9.62e-04 | train loss 0.5488 acc4 0.7402 | val loss 0.6441 (balanced 0.5870) acc4 0.7277 macro R 0.7719 | edible P 0.4851 R 0.7505 F1 0.5893 BA 0.7915 | 23.6 s (train 21.5 s)
+2026-12-03 17:01:57,528 [epoch 5 val] eval mode: model.training=False, grad_enabled=False
+2026-12-03 17:01:59,696 epoch 5 (phase 2) lr backbone 8.54e-05 head 8.54e-04 | train loss 0.4414 acc4 0.7909 | val loss 0.6489 (balanced 0.5611) acc4 0.7537 macro R 0.8035 | edible P 0.5191 R 0.7812 F1 0.6238 BA 0.8146 | 23.6 s (train 21.4 s)
+2026-12-03 17:02:21,418 [epoch 6 val] eval mode: model.training=False, grad_enabled=False
+2026-12-03 17:02:23,440 epoch 6 (phase 2) lr backbone 6.92e-05 head 6.92e-04 | train loss 0.3670 acc4 0.8316 | val loss 0.6009 (balanced 0.5478) acc4 0.7653 macro R 0.8070 | edible P 0.5379 R 0.7620 F1 0.6307 BA 0.8122 | 23.7 s (train 21.7 s)
+2026-12-03 17:02:45,427 [epoch 7 val] eval mode: model.training=False, grad_enabled=False
+2026-12-03 17:02:47,495 epoch 7 (phase 2) lr backbone 5.01e-05 head 5.01e-04 | train loss 0.3137 acc4 0.8603 | val loss 0.6146 (balanced 0.5520) acc4 0.7663 macro R 0.7966 | edible P 0.5274 R 0.7754 F1 0.6278 BA 0.8147 | 24.1 s (train 22.0 s)
+2026-12-03 17:03:09,845 [epoch 8 val] eval mode: model.training=False, grad_enabled=False
+2026-12-03 17:03:11,950 epoch 8 (phase 2) lr backbone 3.10e-05 head 3.10e-04 | train loss 0.2743 acc4 0.8749 | val loss 0.6325 (balanced 0.5530) acc4 0.7640 macro R 0.7942 | edible P 0.5177 R 0.7869 F1 0.6245 BA 0.8164 | 24.4 s (train 22.3 s)
+2026-12-03 17:03:34,257 [epoch 9 val] eval mode: model.training=False, grad_enabled=False
+2026-12-03 17:03:36,405 epoch 9 (phase 2) lr backbone 1.47e-05 head 1.47e-04 | train loss 0.2537 acc4 0.8840 | val loss 0.6684 (balanced 0.5767) acc4 0.7500 macro R 0.7901 | edible P 0.4919 R 0.8119 F1 0.6126 BA 0.8178 | 24.4 s (train 22.3 s)
+2026-12-03 17:03:58,439 [epoch 10 val] eval mode: model.training=False, grad_enabled=False
+2026-12-03 17:04:00,497 epoch 10 (phase 2) lr backbone 3.85e-06 head 3.85e-05 | train loss 0.2533 acc4 0.8864 | val loss 0.6700 (balanced 0.5640) acc4 0.7530 macro R 0.7936 | edible P 0.4924 R 0.8100 F1 0.6125 BA 0.8173 | 24.0 s (train 22.0 s)
+2026-12-03 17:04:03,639 Loaded best.pt (epoch 9)
+2026-12-03 17:04:03,646 [full val] eval mode: model.training=False, grad_enabled=False
+2026-12-03 17:04:38,302 Thresholds fixed on validation: [('0.95', 0.9991425275802612, True), ('0.90', 0.9963493347167969, True), ('0.85', 0.9824695587158203, True), ('0.80', 0.9562821984291077, True), ('argmax', None, True)]
+2026-12-03 17:04:39,585 [full test] eval mode: model.training=False, grad_enabled=False
+2026-12-03 17:05:12,880 val @ 0.95: P 0.9524 R 0.0744 F1 0.1381 BA 0.5368 acc 0.8385 (189 called edible)
+2026-12-03 17:05:12,881 test @ 0.95: P 0.9247 R 0.0711 F1 0.1321 BA 0.5350 acc 0.8376 (186 called edible)
+2026-12-03 17:05:12,882 val @ 0.90: P 0.9015 R 0.1704 F1 0.2866 BA 0.5832 acc 0.8526 (457 called edible)
+2026-12-03 17:05:12,883 test @ 0.90: P 0.9085 R 0.1683 F1 0.2840 BA 0.5824 acc 0.8525 (448 called edible)
+2026-12-03 17:05:12,884 val @ 0.85: P 0.8502 R 0.3238 F1 0.4690 BA 0.6559 acc 0.8726 (921 called edible)
+2026-12-03 17:05:12,885 test @ 0.85: P 0.8273 R 0.3209 F1 0.4625 BA 0.6534 acc 0.8704 (938 called edible)
+2026-12-03 17:05:12,886 val @ 0.80: P 0.8002 R 0.4388 F1 0.5668 BA 0.7079 acc 0.8834 (1326 called edible)
+2026-12-03 17:05:12,887 test @ 0.80: P 0.7708 R 0.4256 F1 0.5484 BA 0.6995 acc 0.8782 (1335 called edible)
+2026-12-03 17:05:12,888 val @ argmax: P 0.5001 R 0.7903 F1 0.6126 BA 0.8121 acc 0.8263 (3821 called edible)
+2026-12-03 17:05:12,890 test @ argmax: P 0.4999 R 0.7911 F1 0.6127 BA 0.8123 acc 0.8262 (3827 called edible)
+2026-12-03 17:05:13,685 val edible-vs-rest average precision 0.6988, 4-class macro recall 0.7848
+2026-12-03 17:05:13,685 val 4x4 confusion (rows actual ('edible', 'conditionally_edible', 'poisonous', 'deadly')):
+[[1911  253  119  135]
+ [1611 6186  433   29]
+ [ 292  257 2194  328]
+ [   7    0   12  147]]
+2026-12-03 17:05:13,688 test edible-vs-rest average precision 0.6939, 4-class macro recall 0.7729
+2026-12-03 17:05:13,688 test 4x4 confusion (rows actual ('edible', 'conditionally_edible', 'poisonous', 'deadly')):
+[[1913  255  118  132]
+ [1621 6147  475   16]
+ [ 281  232 2241  317]
+ [  12    1   16  138]]
+2026-12-03 17:05:14,993 Comparison: C:\Users\secre\Documents\UNCC\Classes\Machine Learning\ECGR-4105_MushroomProject\results\comparison_2class_vs_4class.md
+2026-12-03 17:05:14,993 Done. Trained 4.7 minutes; outputs in C:\Users\secre\Documents\UNCC\Classes\Machine Learning\ECGR-4105_MushroomProject\results\efficientnet_4class\20261203-1659_4class

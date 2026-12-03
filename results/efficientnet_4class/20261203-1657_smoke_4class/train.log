@@ -1,0 +1,35 @@
+2026-12-03 16:57:46,929 Run folder: C:\Users\secre\Documents\UNCC\Classes\Machine Learning\ECGR-4105_MushroomProject\results\efficientnet_4class\20261203-1657_smoke_4class
+2026-12-03 16:57:46,929 Device: cuda (NVIDIA GeForce RTX 4060), torch 2.15.0+cu134
+2026-12-03 16:57:46,929 Config: {'name': 'smoke_4class', 'batch_size': 64, 'dropout': 0.2, 'phase1_epochs': 1, 'phase2_epochs': 1, 'head_lr': 0.001, 'backbone_lr': 0.0001, 'weight_decay': 0.0001, 'patience': 3, 'workers': 4, 'seed': 42, 'smoke': True}
+2026-12-03 16:57:46,998 train class counts (500 images): {'edible': 250, 'conditionally_edible': 105, 'poisonous': 106, 'deadly': 39}
+2026-12-03 16:57:47,004 monitor class counts (200 images): {'edible': 35, 'conditionally_edible': 119, 'poisonous': 44, 'deadly': 2}
+2026-12-03 16:57:47,010 val class counts (500 images): {'edible': 87, 'conditionally_edible': 297, 'poisonous': 110, 'deadly': 6}
+2026-12-03 16:57:47,015 test class counts (500 images): {'edible': 87, 'conditionally_edible': 297, 'poisonous': 110, 'deadly': 6}
+2026-12-03 16:57:47,015 Loss class weights (1/train count, mean 1): {'edible': 0.3292, 'conditionally_edible': 0.7839, 'poisonous': 0.7765, 'deadly': 2.1104}
+2026-12-03 16:57:47,360 Phase 1 parameters: {'total': 4012672, 'trainable': 5124}
+2026-12-03 16:58:02,677 [epoch 1 val] eval mode: model.training=False, grad_enabled=False
+2026-12-03 16:58:11,838 epoch 1 (phase 1) lr backbone 0.00e+00 head 1.00e-03 | train loss 1.2818 acc4 0.3420 | val loss 1.1542 (balanced 1.0876) acc4 0.5100 macro R 0.6246 | edible P 0.3469 R 0.4857 F1 0.4048 BA 0.6459 | 24.5 s (train 15.3 s)
+2026-12-03 16:58:11,913 Phase 1 check: backbone BatchNorm statistics unchanged
+2026-12-03 16:58:11,961 Phase 2 parameters: {'total': 4012672, 'trainable': 4012672}
+2026-12-03 16:58:44,287 [epoch 2 val] eval mode: model.training=False, grad_enabled=False
+2026-12-03 16:58:44,581 epoch 2 (phase 2) lr backbone 1.00e-04 head 1.00e-03 | train loss 1.2432 acc4 0.4880 | val loss 1.0990 (balanced 1.0456) acc4 0.5800 macro R 0.6555 | edible P 0.3158 R 0.5143 F1 0.3913 BA 0.6390 | 32.6 s (train 32.3 s)
+2026-12-03 16:58:47,513 Loaded best.pt (epoch 1)
+2026-12-03 16:58:47,519 [full val] eval mode: model.training=False, grad_enabled=False
+2026-12-03 16:58:54,078 Thresholds fixed on validation: [('0.95', None, False), ('0.90', None, False), ('0.85', None, False), ('0.80', None, False), ('argmax', None, True)]
+2026-12-03 16:58:55,242 [full test] eval mode: model.training=False, grad_enabled=False
+2026-12-03 16:59:01,758 val @ argmax: P 0.3056 R 0.5057 F1 0.3810 BA 0.6318 acc 0.7140 (144 called edible)
+2026-12-03 16:59:01,759 test @ argmax: P 0.3333 R 0.5287 F1 0.4089 BA 0.6530 acc 0.7340 (138 called edible)
+2026-12-03 16:59:02,530 val edible-vs-rest average precision 0.2935, 4-class macro recall 0.5236
+2026-12-03 16:59:02,530 val 4x4 confusion (rows actual ('edible', 'conditionally_edible', 'poisonous', 'deadly')):
+[[ 44  15   9  19]
+ [ 82 155  22  38]
+ [ 16  23  44  27]
+ [  2   0   0   4]]
+2026-12-03 16:59:02,532 test edible-vs-rest average precision 0.3244, 4-class macro recall 0.6219
+2026-12-03 16:59:02,532 test 4x4 confusion (rows actual ('edible', 'conditionally_edible', 'poisonous', 'deadly')):
+[[ 46  16   6  19]
+ [ 79 139  41  38]
+ [ 13  13  54  30]
+ [  0   0   0   6]]
+2026-12-03 16:59:03,702 Comparison: C:\Users\secre\Documents\UNCC\Classes\Machine Learning\ECGR-4105_MushroomProject\results\efficientnet_4class\20261203-1657_smoke_4class\comparison_2class_vs_4class.md
+2026-12-03 16:59:03,702 Done. Trained 1.0 minutes; outputs in C:\Users\secre\Documents\UNCC\Classes\Machine Learning\ECGR-4105_MushroomProject\results\efficientnet_4class\20261203-1657_smoke_4class

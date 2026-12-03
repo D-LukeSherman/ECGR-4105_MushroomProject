@@ -1,0 +1,6 @@
+precision_target,threshold,reached,val_precision,val_recall,val_f1,val_balanced_accuracy,val_accuracy,val_predicted_edible,val_tp,val_fp,val_fn,val_tn,test_precision,test_recall,test_f1,test_balanced_accuracy,test_accuracy,test_predicted_edible,test_tp,test_fp,test_fn,test_tn,test_conditionally_edible_called_edible,test_conditionally_edible_total,test_poisonous_called_edible,test_poisonous_total,test_deadly_called_edible,test_deadly_total
+0.95,,False,,,,,,,,,,,,,,,,,,,,,,,,,,
+0.90,,False,,,,,,,,,,,,,,,,,,,,,,,,,,
+0.85,,False,,,,,,,,,,,,,,,,,,,,,,,,,,
+0.80,,False,,,,,,,,,,,,,,,,,,,,,,,,,,
+argmax,,True,0.3055555555555556,0.5057471264367817,0.380952380952381,0.6318081879157273,0.714,144.0,44.0,100.0,43.0,313.0,0.3333333333333333,0.5287356321839081,0.4088888888888889,0.6529876708135036,0.734,138.0,46.0,92.0,41.0,321.0,79.0,297.0,13.0,110.0,0.0,6.0

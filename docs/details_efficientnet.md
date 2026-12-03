@@ -100,7 +100,34 @@ Overfitting: class-balanced validation loss is lowest at epoch 6 (0.416) and ris
 by epoch 10, while train loss falls from 0.236 to 0.150. Validation balanced accuracy stays
 about flat (0.824 to 0.828), so early stopping, which watches it, did not trigger.
 
+## 4-class variant: `Code/train_4class.py`
+
+```
+python Code/train_4class.py --smoke
+python Code/train_4class.py
+```
+
+Same splits, cache, validation monitor, transforms, phases, learning rates, schedule, batch
+size, fp16 and seed as the baseline. Differences:
+
+- Classes: edible, conditionally edible, poisonous, deadly (4-output head, dropout 0.2).
+- Class-weighted cross-entropy, weights 1 / train count normalized to mean 1: 0.329, 0.779,
+  0.779, 2.113.
+- Edible score is the softmax probability of edible. Binary metrics are edible vs. the rest.
+- Early stopping and `best.pt` use edible-vs-rest balanced accuracy with argmax predictions on
+  the validation monitor.
+- Thresholds for precision 0.95 (main), 0.90, 0.85, 0.80, chosen on validation. No fallback:
+  an unreached target is reported as "not reached". Argmax replaces the 0.5 reference row.
+
+Run `20261203-1659_4class` (best epoch 9, 4.7 minutes): test recall 0.071 at precision 0.925
+(0.95 target), against 0.069 at 0.944 for the baseline. Validation average precision 0.699
+vs. 0.703. No clear gain. Class-balanced validation loss is lowest at epoch 6 (0.548), then
+rises while train loss keeps falling. Full table: `results/comparison_2class_vs_4class.md`.
+
 ## Change log
+
+- **2026-12-03:** added the 4-class variant and its first run (above). It was designed after
+  the baseline's test results had been seen. The baseline script and its run are unchanged.
 
 - **2026-12-03:** added `Code/operating_points.py`, which reports precision targets 0.95, 0.90,
   0.85 and 0.80 plus threshold 0.5 from the saved baseline predictions (`operating_points.md`
