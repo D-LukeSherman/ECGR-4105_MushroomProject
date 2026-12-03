@@ -1,0 +1,13 @@
+# Local setup: Python 3.14, NVIDIA GPU. Not for Colab (see README.md).
+--extra-index-url https://download.pytorch.org/whl/cu134
+torch==2.15.0+cu134
+torchvision==0.29.2+cu134
+numpy==2.5.4
+pandas==3.1.2
+scikit-learn==1.9.1
+matplotlib==3.11.2
+pillow==13.0.0
+tqdm==4.70.1
+python-dotenv==1.2.4
+jupyter==1.1.1
+ipykernel==7.4.0
