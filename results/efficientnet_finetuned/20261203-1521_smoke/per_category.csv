@@ -1,0 +1,17 @@
+split,threshold_name,threshold,category,images,called_edible,called_not_edible,fraction_called_edible
+val,chosen,0.7881758809089661,edible,87,3,84,0.034482758620689655
+val,chosen,0.7881758809089661,conditionally_edible,297,2,295,0.006734006734006734
+val,chosen,0.7881758809089661,poisonous,110,3,107,0.02727272727272727
+val,chosen,0.7881758809089661,deadly,6,0,6,0.0
+val,default,0.5,edible,87,73,14,0.8390804597701149
+val,default,0.5,conditionally_edible,297,207,90,0.696969696969697
+val,default,0.5,poisonous,110,44,66,0.4
+val,default,0.5,deadly,6,4,2,0.6666666666666666
+test,chosen,0.7881758809089661,edible,87,3,84,0.034482758620689655
+test,chosen,0.7881758809089661,conditionally_edible,297,3,294,0.010101010101010102
+test,chosen,0.7881758809089661,poisonous,110,0,110,0.0
+test,chosen,0.7881758809089661,deadly,6,0,6,0.0
+test,default,0.5,edible,87,71,16,0.8160919540229885
+test,default,0.5,conditionally_edible,297,208,89,0.7003367003367004
+test,default,0.5,poisonous,110,39,71,0.35454545454545455
+test,default,0.5,deadly,6,2,4,0.3333333333333333

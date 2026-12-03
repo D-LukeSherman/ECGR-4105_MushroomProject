@@ -1,0 +1,155 @@
+{
+  "config": {
+    "name": "smoke",
+    "batch_size": 64,
+    "dropout": 0.2,
+    "phase1_epochs": 1,
+    "phase2_epochs": 1,
+    "head_lr": 0.001,
+    "backbone_lr": 0.0001,
+    "weight_decay": 0.0001,
+    "patience": 3,
+    "workers": 4,
+    "seed": 42,
+    "smoke": true,
+    "model": "efficientnet_b0 IMAGENET1K_V1, 2-output head",
+    "optimizer": "AdamW (both phases)",
+    "schedule": "phase 2 cosine, per batch",
+    "train_transform": "Compose(\n      RandomResizedCrop(size=(224, 224), scale=(0.6, 1.0), ratio=(0.75, 1.3333333333333333), interpolation=bilinear, antialias=True)\n      RandomHorizontalFlip(p=0.5)\n      ColorJitter(brightness=(0.8, 1.2), contrast=(0.8, 1.2), saturation=(0.8, 1.2), hue=(-0.02, 0.02))\n      ToDtype(scale=True)\n      Normalize(mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225], inplace=False)\n)",
+    "eval_transform": "Compose(\n      ToDtype(scale=True)\n      Normalize(mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225], inplace=False)\n)",
+    "normalize_mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "normalize_std": [
+      0.229,
+      0.224,
+      0.225
+    ],
+    "image_counts": {
+      "train": 500,
+      "monitor": 200,
+      "val": 500,
+      "test": 500
+    },
+    "device": "NVIDIA GeForce RTX 4060",
+    "torch": "2.15.0+cu134"
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "phase": 1,
+      "lr_backbone": 0.0,
+      "lr_head": 0.001,
+      "train_loss": 0.6922871084213257,
+      "train_accuracy": 0.534,
+      "val_loss": 0.7373191714286804,
+      "val_balanced_loss": 0.6356567740440369,
+      "val_accuracy": 0.51,
+      "val_precision": 0.25196850393700787,
+      "val_recall": 0.9142857142857143,
+      "val_f1": 0.39506172839506176,
+      "val_balanced_accuracy": 0.6692640692640692,
+      "train_seconds": 18.32721700001275,
+      "seconds": 27.015295499993954
+    },
+    {
+      "epoch": 2,
+      "phase": 2,
+      "lr_backbone": 0.0001,
+      "lr_head": 0.001,
+      "train_loss": 0.6716313500404358,
+      "train_accuracy": 0.574,
+      "val_loss": 0.6224648952484131,
+      "val_balanced_loss": 0.6156356930732727,
+      "val_accuracy": 0.61,
+      "val_precision": 0.26373626373626374,
+      "val_recall": 0.6857142857142857,
+      "val_f1": 0.380952380952381,
+      "val_balanced_accuracy": 0.6398268398268399,
+      "train_seconds": 34.13313770003151,
+      "seconds": 34.40132080001058
+    }
+  ],
+  "param_counts": {
+    "phase1": {
+      "total": 4010110,
+      "trainable": 2562
+    },
+    "phase2": {
+      "total": 4010110,
+      "trainable": 4010110
+    }
+  },
+  "best_epoch": 1,
+  "best_val_monitor_balanced_accuracy": 0.6692640692640692,
+  "minutes_trained": 1.0259343533330443,
+  "chosen_threshold": 0.7881758809089661,
+  "precision_target": 0.95,
+  "precision_target_met_on_val": false,
+  "val": {
+    "loss": 0.7477441430091858,
+    "average_precision": 0.26621827560113104,
+    "at": {
+      "chosen": {
+        "threshold": 0.7881758809089661,
+        "accuracy": 0.822,
+        "precision": 0.375,
+        "recall": 0.034482758620689655,
+        "f1": 0.06315789473684211,
+        "balanced_accuracy": 0.5111881105452116,
+        "predicted_edible": 8,
+        "tp": 3,
+        "fp": 5,
+        "fn": 84,
+        "tn": 408
+      },
+      "default": {
+        "threshold": 0.5,
+        "accuracy": 0.462,
+        "precision": 0.2225609756097561,
+        "recall": 0.8390804597701149,
+        "f1": 0.35180722891566263,
+        "balanced_accuracy": 0.6108235228632657,
+        "predicted_edible": 328,
+        "tp": 73,
+        "fp": 255,
+        "fn": 14,
+        "tn": 158
+      }
+    }
+  },
+  "test": {
+    "loss": 0.7426202893257141,
+    "average_precision": 0.312244856869167,
+    "at": {
+      "chosen": {
+        "threshold": 0.7881758809089661,
+        "accuracy": 0.826,
+        "precision": 0.5,
+        "recall": 0.034482758620689655,
+        "f1": 0.06451612903225806,
+        "balanced_accuracy": 0.5136094180512649,
+        "predicted_edible": 6,
+        "tp": 3,
+        "fp": 3,
+        "fn": 84,
+        "tn": 410
+      },
+      "default": {
+        "threshold": 0.5,
+        "accuracy": 0.47,
+        "precision": 0.221875,
+        "recall": 0.8160919540229885,
+        "f1": 0.3488943488943489,
+        "balanced_accuracy": 0.6065931925078623,
+        "predicted_edible": 320,
+        "tp": 71,
+        "fp": 249,
+        "fn": 16,
+        "tn": 164
+      }
+    }
+  }
+}

@@ -1,0 +1,255 @@
+{
+  "config": {
+    "name": "smoke_4class",
+    "batch_size": 64,
+    "dropout": 0.2,
+    "phase1_epochs": 1,
+    "phase2_epochs": 1,
+    "head_lr": 0.001,
+    "backbone_lr": 0.0001,
+    "weight_decay": 0.0001,
+    "patience": 3,
+    "workers": 4,
+    "seed": 42,
+    "smoke": true,
+    "num_classes": 4,
+    "classes": [
+      "edible",
+      "conditionally_edible",
+      "poisonous",
+      "deadly"
+    ],
+    "model": "efficientnet_b0 IMAGENET1K_V1, 4-output head",
+    "loss": "class-weighted cross-entropy",
+    "class_weights": [
+      0.32922625345574935,
+      0.7838720320374984,
+      0.7764770128673333,
+      2.1104247016394186
+    ],
+    "selection_metric": "edible-vs-rest balanced accuracy, argmax, val monitor",
+    "optimizer": "AdamW (both phases)",
+    "schedule": "phase 2 cosine, per batch",
+    "train_transform": "Compose(\n      RandomResizedCrop(size=(224, 224), scale=(0.6, 1.0), ratio=(0.75, 1.3333333333333333), interpolation=bilinear, antialias=True)\n      RandomHorizontalFlip(p=0.5)\n      ColorJitter(brightness=(0.8, 1.2), contrast=(0.8, 1.2), saturation=(0.8, 1.2), hue=(-0.02, 0.02))\n      ToDtype(scale=True)\n      Normalize(mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225], inplace=False)\n)",
+    "eval_transform": "Compose(\n      ToDtype(scale=True)\n      Normalize(mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225], inplace=False)\n)",
+    "normalize_mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "normalize_std": [
+      0.229,
+      0.224,
+      0.225
+    ],
+    "class_counts": {
+      "train": [
+        250,
+        105,
+        106,
+        39
+      ],
+      "monitor": [
+        35,
+        119,
+        44,
+        2
+      ],
+      "val": [
+        87,
+        297,
+        110,
+        6
+      ],
+      "test": [
+        87,
+        297,
+        110,
+        6
+      ]
+    },
+    "device": "NVIDIA GeForce RTX 4060",
+    "torch": "2.15.0+cu134"
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "phase": 1,
+      "lr_backbone": 0.0,
+      "lr_head": 0.001,
+      "train_loss": 1.2817851355806678,
+      "train_accuracy": 0.342,
+      "val_loss": 1.1541763544082642,
+      "val_balanced_loss": 1.0876213759183884,
+      "val_loss_per_class": {
+        "edible": 1.176615595817566,
+        "conditionally_edible": 1.126465082168579,
+        "poisonous": 1.2264188528060913,
+        "deadly": 0.8209859728813171
+      },
+      "val_accuracy_4class": 0.51,
+      "val_macro_recall_4class": 0.6245798319327731,
+      "val_accuracy": 0.75,
+      "val_precision": 0.3469387755102041,
+      "val_recall": 0.4857142857142857,
+      "val_f1": 0.4047619047619047,
+      "val_balanced_accuracy": 0.6458874458874458,
+      "train_seconds": 15.310922399978153,
+      "seconds": 24.47372369997902
+    },
+    {
+      "epoch": 2,
+      "phase": 2,
+      "lr_backbone": 0.0001,
+      "lr_head": 0.001,
+      "train_loss": 1.2432176833165947,
+      "train_accuracy": 0.488,
+      "val_loss": 1.0990339517593384,
+      "val_balanced_loss": 1.0456222742795944,
+      "val_loss_per_class": {
+        "edible": 1.1417834758758545,
+        "conditionally_edible": 1.051239013671875,
+        "poisonous": 1.2087613344192505,
+        "deadly": 0.7807052731513977
+      },
+      "val_accuracy_4class": 0.58,
+      "val_macro_recall_4class": 0.6554526355996944,
+      "val_accuracy": 0.72,
+      "val_precision": 0.3157894736842105,
+      "val_recall": 0.5142857142857142,
+      "val_f1": 0.391304347826087,
+      "val_balanced_accuracy": 0.638961038961039,
+      "train_seconds": 32.31951580004534,
+      "seconds": 32.614337800012436
+    }
+  ],
+  "param_counts": {
+    "phase1": {
+      "total": 4012672,
+      "trainable": 5124
+    },
+    "phase2": {
+      "total": 4012672,
+      "trainable": 4012672
+    }
+  },
+  "best_epoch": 1,
+  "best_val_monitor_balanced_accuracy": 0.6458874458874458,
+  "minutes_trained": 0.9536937033330711,
+  "operating_points": [
+    {
+      "precision_target": "0.95",
+      "threshold": null,
+      "reached": false
+    },
+    {
+      "precision_target": "0.90",
+      "threshold": null,
+      "reached": false
+    },
+    {
+      "precision_target": "0.85",
+      "threshold": null,
+      "reached": false
+    },
+    {
+      "precision_target": "0.80",
+      "threshold": null,
+      "reached": false
+    },
+    {
+      "precision_target": "argmax",
+      "threshold": null,
+      "reached": true,
+      "val_precision": 0.3055555555555556,
+      "val_recall": 0.5057471264367817,
+      "val_f1": 0.380952380952381,
+      "val_balanced_accuracy": 0.6318081879157273,
+      "val_accuracy": 0.714,
+      "val_predicted_edible": 144,
+      "val_tp": 44,
+      "val_fp": 100,
+      "val_fn": 43,
+      "val_tn": 313,
+      "test_precision": 0.3333333333333333,
+      "test_recall": 0.5287356321839081,
+      "test_f1": 0.4088888888888889,
+      "test_balanced_accuracy": 0.6529876708135036,
+      "test_accuracy": 0.734,
+      "test_predicted_edible": 138,
+      "test_tp": 46,
+      "test_fp": 92,
+      "test_fn": 41,
+      "test_tn": 321,
+      "test_conditionally_edible_called_edible": 79,
+      "test_conditionally_edible_total": 297,
+      "test_poisonous_called_edible": 13,
+      "test_poisonous_total": 110,
+      "test_deadly_called_edible": 0,
+      "test_deadly_total": 6
+    }
+  ],
+  "min_predicted_edible": 50,
+  "val": {
+    "loss": 1.1759874820709229,
+    "average_precision": 0.2934925990719921,
+    "macro_recall_4class": 0.5235748287472425,
+    "confusion_4class": [
+      [
+        44,
+        15,
+        9,
+        19
+      ],
+      [
+        82,
+        155,
+        22,
+        38
+      ],
+      [
+        16,
+        23,
+        44,
+        27
+      ],
+      [
+        2,
+        0,
+        0,
+        4
+      ]
+    ]
+  },
+  "test": {
+    "loss": 1.1832466125488281,
+    "average_precision": 0.3244425403917313,
+    "macro_recall_4class": 0.6219145477766168,
+    "confusion_4class": [
+      [
+        46,
+        16,
+        6,
+        19
+      ],
+      [
+        79,
+        139,
+        41,
+        38
+      ],
+      [
+        13,
+        13,
+        54,
+        30
+      ],
+      [
+        0,
+        0,
+        0,
+        6
+      ]
+    ]
+  }
+}

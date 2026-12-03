@@ -1,0 +1,50 @@
+2026-12-03 15:21:05,518 Run folder: C:\Users\secre\Documents\UNCC\Classes\Machine Learning\ECGR-4105_MushroomProject\results\efficientnet_finetuned\20261203-1521_smoke
+2026-12-03 15:21:05,518 Device: cuda (NVIDIA GeForce RTX 4060), torch 2.15.0+cu134
+2026-12-03 15:21:05,518 Config: {'name': 'smoke', 'batch_size': 64, 'dropout': 0.2, 'phase1_epochs': 1, 'phase2_epochs': 1, 'head_lr': 0.001, 'backbone_lr': 0.0001, 'weight_decay': 0.0001, 'patience': 3, 'workers': 4, 'seed': 42, 'smoke': True}
+2026-12-03 15:21:05,574 Images: {'train': 500, 'monitor': 200, 'val': 500, 'test': 500}
+2026-12-03 15:21:05,574 Transforms: train Compose(
+      RandomResizedCrop(size=(224, 224), scale=(0.6, 1.0), ratio=(0.75, 1.3333333333333333), interpolation=bilinear, antialias=True)
+      RandomHorizontalFlip(p=0.5)
+      ColorJitter(brightness=(0.8, 1.2), contrast=(0.8, 1.2), saturation=(0.8, 1.2), hue=(-0.02, 0.02))
+      ToDtype(scale=True)
+      Normalize(mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225], inplace=False)
+)
+eval Compose(
+      ToDtype(scale=True)
+      Normalize(mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225], inplace=False)
+)
+2026-12-03 15:21:05,949 Phase 1 parameters: total 4,010,110, trainable 2,562
+2026-12-03 15:21:24,283 [epoch 1 val] eval mode: model.training=False, grad_enabled=False
+2026-12-03 15:21:32,970 epoch 1 (phase 1) lr backbone 0.00e+00 head 1.00e-03 | train loss 0.6923 acc 0.5340 | val loss 0.7373 (balanced 0.6357) acc 0.5100 P 0.2520 R 0.9143 F1 0.3951 BA 0.6693 | 27.0 s (train 18.3 s)
+2026-12-03 15:21:33,048 Phase 1 check: backbone BatchNorm statistics unchanged
+2026-12-03 15:21:33,097 Phase 2 parameters: total 4,010,110, trainable 4,010,110
+2026-12-03 15:22:07,235 [epoch 2 val] eval mode: model.training=False, grad_enabled=False
+2026-12-03 15:22:07,503 epoch 2 (phase 2) lr backbone 1.00e-04 head 1.00e-03 | train loss 0.6716 acc 0.5740 | val loss 0.6225 (balanced 0.6156) acc 0.6100 P 0.2637 R 0.6857 F1 0.3810 BA 0.6398 | 34.4 s (train 34.1 s)
+2026-12-03 15:22:09,890 Loaded best.pt (epoch 1)
+2026-12-03 15:22:09,892 [full val] eval mode: model.training=False, grad_enabled=False
+2026-12-03 15:22:16,492 No threshold reaches precision 0.95 on validation; using the highest-precision threshold instead
+2026-12-03 15:22:16,495 val @ chosen threshold 0.7882: P 0.3750 R 0.0345 F1 0.0632 BA 0.5112 acc 0.8220 (8 called edible)
+2026-12-03 15:22:16,495 val @ default threshold 0.5000: P 0.2226 R 0.8391 F1 0.3518 BA 0.6108 acc 0.4620 (328 called edible)
+2026-12-03 15:22:16,495 The chosen threshold rests on fewer than 50 validation images; its precision estimate is not reliable
+2026-12-03 15:22:17,804 [full test] eval mode: model.training=False, grad_enabled=False
+2026-12-03 15:22:24,287 test @ chosen threshold 0.7882: P 0.5000 R 0.0345 F1 0.0645 BA 0.5136 acc 0.8260 (6 called edible)
+2026-12-03 15:22:24,287 test @ default threshold 0.5000: P 0.2219 R 0.8161 F1 0.3489 BA 0.6066 acc 0.4700 (320 called edible)
+2026-12-03 15:22:24,298 Per-category predictions:
+split threshold_name  threshold             category  images  called_edible  called_not_edible  fraction_called_edible
+  val         chosen   0.788176               edible      87              3                 84                0.034483
+  val         chosen   0.788176 conditionally_edible     297              2                295                0.006734
+  val         chosen   0.788176            poisonous     110              3                107                0.027273
+  val         chosen   0.788176               deadly       6              0                  6                0.000000
+  val        default   0.500000               edible      87             73                 14                0.839080
+  val        default   0.500000 conditionally_edible     297            207                 90                0.696970
+  val        default   0.500000            poisonous     110             44                 66                0.400000
+  val        default   0.500000               deadly       6              4                  2                0.666667
+ test         chosen   0.788176               edible      87              3                 84                0.034483
+ test         chosen   0.788176 conditionally_edible     297              3                294                0.010101
+ test         chosen   0.788176            poisonous     110              0                110                0.000000
+ test         chosen   0.788176               deadly       6              0                  6                0.000000
+ test        default   0.500000               edible      87             71                 16                0.816092
+ test        default   0.500000 conditionally_edible     297            208                 89                0.700337
+ test        default   0.500000            poisonous     110             39                 71                0.354545
+ test        default   0.500000               deadly       6              2                  4                0.333333
+2026-12-03 15:22:25,680 Done. Trained 1.0 minutes; outputs in C:\Users\secre\Documents\UNCC\Classes\Machine Learning\ECGR-4105_MushroomProject\results\efficientnet_finetuned\20261203-1521_smoke
