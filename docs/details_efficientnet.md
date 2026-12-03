@@ -102,6 +102,10 @@ about flat (0.824 to 0.828), so early stopping, which watches it, did not trigge
 
 ## Change log
 
+- **2026-12-03:** added `Code/operating_points.py`, which reports precision targets 0.95, 0.90,
+  0.85 and 0.80 plus threshold 0.5 from the saved baseline predictions (`operating_points.md`
+  in the run folder). Thresholds come from validation only. These extra points were added after
+  the test result at 0.95 had been seen. No retraining; the main run's rule is unchanged.
 - **2026-12-03:** first full run (results above). Plot labels now show thresholds to 4
   decimals. No training setting changed.
 - **2026-12-03 (before the full run):** threshold rule now needs at least 50 images predicted
