@@ -23,7 +23,7 @@ python Code/verify_data.py   # check the local images match the file list
 python Code/build_cache.py   # write 224x224 and 64x64 arrays to MUSHROOM_DATA_DIR/cache (about 6 GB)
 ```
 
-`python Code/make_splits.py` regenerates the split lists: it removes byte-identical duplicates, splits 70/15/15 (seed 42) and balances the training set only.
+`python Code/make_splits.py` regenerates the split lists: it removes byte-identical duplicates, splits 70/15/15 and balances the training set only.
 
 ## Google Colab
 
