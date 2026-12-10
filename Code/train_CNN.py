@@ -1,15 +1,15 @@
-"""Fine-tune a pretrained EfficientNet-B0: edible (1) vs. not edible (0).
+"""Train a custom CNN from scratch (random weights): edible (1) vs. not edible (0).
 
-    python Code/train_efficientnet.py --smoke          # quick check of every output
-    python Code/train_efficientnet.py --name baseline  # full run
+    python Code/train_CNN.py --smoke          # quick check of every output
+    python Code/train_CNN.py --name baseline  # full run
 
 Reads the cache written by build_cache.py (uint8, 0-255, 224x224, padded with black).
-The images are already 224x224, so evaluation does no Resize/CenterCrop and training
-uses RandomResizedCrop(224, scale=(0.6, 1.0)). Scaling to [0, 1] and ImageNet
-normalization happen only here, once.
+Data, splits, augmentation, threshold rule and metrics are the same as in
+train_efficientnet.py, so the two runs compare directly; only the model and the
+training schedule differ.
 
-Each run writes to results/efficientnet_finetuned/<YYYYMMDD-HHMM>_<name>/ and appends
-one row to results/runs.csv.
+Each run writes to results/cnn_scratch/<YYYYMMDD-HHMM>_<name>/ and appends one row
+to results/runs.csv.
 """
 import argparse
 import json
@@ -29,7 +29,6 @@ from sklearn.metrics import average_precision_score, precision_recall_curve
 from sklearn.model_selection import train_test_split
 from torch import nn
 from torch.utils.data import DataLoader, Dataset
-from torchvision.models import EfficientNet_B0_Weights, efficientnet_b0
 from torchvision.transforms import v2
 
 from config import CLASSES_DIR, REPO
@@ -43,7 +42,8 @@ PRECISION_TARGETS = (0.95, 0.90)  # tried in this order
 MIN_PREDICTED = 50  # a precision estimate on fewer validation images is not trusted
 log = logging.getLogger("train")
 
-# Lecture 11: normalize inputs with the ImageNet statistics the pretrained weights expect.
+# Lecture 11: normalize inputs. The ImageNet statistics are kept so preprocessing is
+# identical to the EfficientNet run; from scratch any fixed per-channel normalization works.
 NORMALIZE = [v2.ToDtype(torch.float32, scale=True), v2.Normalize(IMAGENET_MEAN, IMAGENET_STD)]
 TRAIN_TRANSFORM = v2.Compose([
     v2.RandomResizedCrop(224, scale=(0.6, 1.0), antialias=True),
@@ -99,6 +99,8 @@ def stratified_slice(df, indices, n, seed):
 
 
 class CustomCNN(nn.Module):
+    """5 conv blocks (3x3 conv, BatchNorm, ReLU; 2x2 max pool after the first 4), global
+    average pooling, dropout and a 2-output head. 224x224x3 -> 14x14x512 -> 512 -> 2."""
 
     def __init__(self, dropout=0.5):
         super(CustomCNN, self).__init__()
@@ -143,7 +145,7 @@ class CustomCNN(nn.Module):
         self.classifier = nn.Sequential(
             nn.Flatten(),
             nn.Dropout(p=dropout),
-            nn.Linear(512, 4)
+            nn.Linear(512, 2)
         )
 
     def forward(self, x):
@@ -155,13 +157,6 @@ class CustomCNN(nn.Module):
 def build_model(dropout, device):
     model = CustomCNN(dropout=dropout)
     return model.to(device)
-
-
-def set_train_mode(model, phase):
-    model.train()
-    if phase == 1:  # frozen backbone: BatchNorm running statistics must not drift
-        model.features.eval()
-        assert not any(m.training for m in model.features.modules())
 
 
 def param_counts(model):
@@ -229,8 +224,9 @@ def choose_threshold(labels, probs):
     return float(thresholds[best]), "highest precision (no target reached)", None
 
 
-def train_one_epoch(model, loader, optimizer, scaler, scheduler, phase, device):
-    set_train_mode(model, phase)
+def train_one_epoch(model, loader, optimizer, scaler, scheduler, device):
+    model.train()  # every layer trains, BatchNorm statistics included
+    assert all(m.training for m in model.modules())
     total_loss, correct, n = 0.0, 0, 0
     for x, y in loader:
         x, y = x.to(device, non_blocking=True), y.to(device, non_blocking=True)
@@ -304,7 +300,7 @@ def train(args, run_dir, data, device):
     # Single-phase training: all CNN layers train from the beginning.
     optimizer = torch.optim.AdamW(
         model.parameters(),
-        lr=args.backbone_lr,
+        lr=args.lr,
         weight_decay=args.weight_decay
     )
 
@@ -325,7 +321,6 @@ def train(args, run_dir, data, device):
             optimizer,
             scaler,
             scheduler,
-            1,
             device
         )
 
@@ -343,9 +338,7 @@ def train(args, run_dir, data, device):
 
         row = {
             "epoch": epoch,
-            "phase": 1,
-            "lr_backbone": lr,
-            "lr_head": lr,
+            "lr": lr,
             "train_loss": train_loss,
             "train_accuracy": train_acc,
             "val_loss": float(losses.mean()),
@@ -418,7 +411,6 @@ def train(args, run_dir, data, device):
 def plot_curves(history, path):
     """Lecture 3: train vs. validation curves to diagnose under- and overfitting."""
     epochs = [r["epoch"] for r in history]
-    boundary = sum(r["phase"] == 1 for r in history) + 0.5
     fig, axes = plt.subplots(1, 2, figsize=(12, 4.5))
     panels = (("Loss", [("train_loss", "train (50/50)", "-"),
                         ("val_loss", "validation (real mix)", "-"),
@@ -429,7 +421,6 @@ def plot_curves(history, path):
     for ax, (title, lines) in zip(axes, panels):
         for key, label, style in lines:
             ax.plot(epochs, [r[key] for r in history], style, marker="o", label=label)
-        ax.axvline(boundary, color="gray", linestyle=":", label="phase 1 | phase 2")
         ax.set(title=title, xlabel="Epoch")
         ax.set_xticks(epochs)
         ax.grid(alpha=0.3)
@@ -542,9 +533,8 @@ def append_run_row(args, run_dir, metrics):
     test = metrics["test"]["at"]
     row = {"run_folder": run_dir.relative_to(REPO).as_posix(), "smoke": args.smoke,
            "batch_size": args.batch_size, "dropout": args.dropout,
-           "phase1_epochs": args.phase1_epochs,
-           "phase2_epochs_run": sum(r["phase"] == 2 for r in metrics["history"]),
-           "backbone_lr": args.backbone_lr, "head_lr": args.head_lr,
+           "model": "cnn_scratch", "epochs_max": args.epochs,
+           "epochs_run": len(metrics["history"]), "lr": args.lr,
            "weight_decay": args.weight_decay, "seed": args.seed,
            "best_epoch": metrics["best_epoch"],
            "val_monitor_balanced_accuracy": metrics["best_val_monitor_balanced_accuracy"],
@@ -567,24 +557,25 @@ def parse_args():
     p.add_argument("--name", default="baseline", help="short name used in the run folder")
     p.add_argument("--batch-size", type=int, default=64)
     p.add_argument("--dropout", type=float, default=0.2)
-    p.add_argument("--epochs", type=int, default=50)
-    p.add_argument("--backbone-lr", type=float, default=1e-4)
+    p.add_argument("--epochs", type=int, default=30,
+                   help="maximum epochs; the cosine schedule spans all of them")
+    p.add_argument("--lr", type=float, default=1e-3)
     p.add_argument("--weight-decay", type=float, default=1e-4)
-    p.add_argument("--patience", type=int, default=3)
+    p.add_argument("--patience", type=int, default=8)
     p.add_argument("--workers", type=int, default=4)
     p.add_argument("--seed", type=int, default=42)
     p.add_argument("--smoke", action="store_true",
-                   help="1 epoch per phase on 500 images and small val/test slices")
+                   help="1 epoch on 500 images and small val/test slices")
     args = p.parse_args()
     if args.smoke:
-        args.phase1_epochs, args.phase2_epochs, args.name = 1, 1, "smoke"
+        args.epochs, args.name = 1, "smoke"
     return args
 
 
 def main():
     args = parse_args()
     stamp = f"{datetime.now():%Y%m%d-%H%M}_{args.name}"
-    run_dir = RESULTS / "efficientnet_finetuned" / stamp
+    run_dir = RESULTS / "cnn_scratch" / stamp
     k = 2
     while run_dir.exists():  # never overwrite an earlier run
         run_dir = run_dir.with_name(f"{stamp}-{k}")
@@ -626,8 +617,9 @@ def main():
         torch.cuda.empty_cache()  # outside `except`, so the failed model is released
 
     plot_curves(trained["history"], run_dir / "training_curves.png")
-    config = {**vars(args), "model": "efficientnet_b0 IMAGENET1K_V1, 2-output head",
-              "optimizer": "AdamW (both phases)", "schedule": "phase 2 cosine, per batch",
+    config = {**vars(args), "model": "CustomCNN, 5 conv blocks, random init, 2-output head",
+              "optimizer": "AdamW, all layers, single phase",
+              "schedule": "cosine over all epochs, per batch",
               "train_transform": str(TRAIN_TRANSFORM), "eval_transform": str(EVAL_TRANSFORM),
               "normalize_mean": IMAGENET_MEAN, "normalize_std": IMAGENET_STD,
               "image_counts": sizes, "device": gpu, "torch": torch.__version__}

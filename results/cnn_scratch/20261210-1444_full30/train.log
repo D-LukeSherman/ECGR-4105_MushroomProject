@@ -1,0 +1,103 @@
+2026-12-10 14:44:29,701 Run folder: C:\Users\secre\Documents\UNCC\Classes\Machine Learning\ECGR-4105_MushroomProject\results\cnn_scratch\20261210-1444_full30
+2026-12-10 14:44:29,701 Device: cuda (NVIDIA GeForce RTX 4060), torch 2.15.0+cu134
+2026-12-10 14:44:29,701 Config: {'name': 'full30', 'batch_size': 64, 'dropout': 0.2, 'epochs': 30, 'lr': 0.001, 'weight_decay': 0.0001, 'patience': 30, 'workers': 4, 'seed': 42, 'smoke': False}
+2026-12-10 14:44:29,719 Images: {'train': 10000, 'monitor': 3000, 'val': 13914, 'test': 13915}
+2026-12-10 14:44:29,719 Transforms: train Compose(
+      RandomResizedCrop(size=(224, 224), scale=(0.6, 1.0), ratio=(0.75, 1.3333333333333333), interpolation=bilinear, antialias=True)
+      RandomHorizontalFlip(p=0.5)
+      ColorJitter(brightness=(0.8, 1.2), contrast=(0.8, 1.2), saturation=(0.8, 1.2), hue=(-0.02, 0.02))
+      ToDtype(scale=True)
+      Normalize(mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225], inplace=False)
+)
+eval Compose(
+      ToDtype(scale=True)
+      Normalize(mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225], inplace=False)
+)
+2026-12-10 14:44:29,784 CNN from scratch | total parameters: 1,571,586, trainable parameters: 1,571,586
+2026-12-10 14:45:06,273 [epoch 1 val] eval mode: model.training=False, grad_enabled=False
+2026-12-10 14:45:13,199 epoch 1 | lr 1.00e-03 | train loss 0.6925 acc 0.5583 | val loss 0.5850 (balanced 0.6675) acc 0.6817 P 0.2615 R 0.4568 F1 0.3326 BA 0.5929 | 43.4 s (train 36.5 s)
+2026-12-10 14:45:25,050 [epoch 2 val] eval mode: model.training=False, grad_enabled=False
+2026-12-10 14:45:26,496 epoch 2 | lr 9.97e-04 | train loss 0.6713 acc 0.5805 | val loss 0.4713 (balanced 0.7593) acc 0.8153 P 0.2963 R 0.0461 F1 0.0797 BA 0.5115 | 13.3 s (train 11.8 s)
+2026-12-10 14:45:38,284 [epoch 3 val] eval mode: model.training=False, grad_enabled=False
+2026-12-10 14:45:39,696 epoch 3 | lr 9.89e-04 | train loss 0.6683 acc 0.5923 | val loss 0.5323 (balanced 0.6711) acc 0.7590 P 0.3065 R 0.3071 F1 0.3068 BA 0.5805 | 13.2 s (train 11.8 s)
+2026-12-10 14:45:51,420 [epoch 4 val] eval mode: model.training=False, grad_enabled=False
+2026-12-10 14:45:52,825 epoch 4 | lr 9.76e-04 | train loss 0.6572 acc 0.5958 | val loss 0.6074 (balanced 0.6689) acc 0.6137 P 0.2500 R 0.6123 F1 0.3550 BA 0.6131 | 13.1 s (train 11.7 s)
+2026-12-10 14:46:04,550 [epoch 5 val] eval mode: model.training=False, grad_enabled=False
+2026-12-10 14:46:05,934 epoch 5 | lr 9.57e-04 | train loss 0.6459 acc 0.6159 | val loss 0.8112 (balanced 0.6788) acc 0.3777 P 0.2114 R 0.9463 F1 0.3456 BA 0.6022 | 13.1 s (train 11.7 s)
+2026-12-10 14:46:17,609 [epoch 6 val] eval mode: model.training=False, grad_enabled=False
+2026-12-10 14:46:18,990 epoch 6 | lr 9.33e-04 | train loss 0.6479 acc 0.6143 | val loss 0.5839 (balanced 0.6403) acc 0.6463 P 0.2761 R 0.6392 F1 0.3856 BA 0.6435 | 13.1 s (train 11.7 s)
+2026-12-10 14:46:30,776 [epoch 7 val] eval mode: model.training=False, grad_enabled=False
+2026-12-10 14:46:32,164 epoch 7 | lr 9.05e-04 | train loss 0.6324 acc 0.6282 | val loss 0.5650 (balanced 0.6434) acc 0.6823 P 0.2697 R 0.4856 F1 0.3468 BA 0.6046 | 13.2 s (train 11.8 s)
+2026-12-10 14:46:43,891 [epoch 8 val] eval mode: model.training=False, grad_enabled=False
+2026-12-10 14:46:45,374 epoch 8 | lr 8.72e-04 | train loss 0.6326 acc 0.6250 | val loss 0.5152 (balanced 0.6498) acc 0.7517 P 0.3250 R 0.3992 F1 0.3583 BA 0.6125 | 13.2 s (train 11.7 s)
+2026-12-10 14:46:59,292 [epoch 9 val] eval mode: model.training=False, grad_enabled=False
+2026-12-10 14:47:00,704 epoch 9 | lr 8.35e-04 | train loss 0.6258 acc 0.6425 | val loss 0.6031 (balanced 0.6347) acc 0.6417 P 0.2680 R 0.6142 F1 0.3732 BA 0.6308 | 15.3 s (train 13.9 s)
+2026-12-10 14:47:12,342 [epoch 10 val] eval mode: model.training=False, grad_enabled=False
+2026-12-10 14:47:13,768 epoch 10 | lr 7.94e-04 | train loss 0.6183 acc 0.6434 | val loss 0.4733 (balanced 0.7745) acc 0.8023 P 0.3144 R 0.1171 F1 0.1706 BA 0.5317 | 13.1 s (train 11.6 s)
+2026-12-10 14:47:25,434 [epoch 11 val] eval mode: model.training=False, grad_enabled=False
+2026-12-10 14:47:26,835 epoch 11 | lr 7.50e-04 | train loss 0.6155 acc 0.6450 | val loss 0.5698 (balanced 0.6179) acc 0.6580 P 0.2829 R 0.6315 F1 0.3907 BA 0.6475 | 13.1 s (train 11.7 s)
+2026-12-10 14:47:38,551 [epoch 12 val] eval mode: model.training=False, grad_enabled=False
+2026-12-10 14:47:40,000 epoch 12 | lr 7.03e-04 | train loss 0.6049 acc 0.6553 | val loss 0.5804 (balanced 0.6514) acc 0.6453 P 0.2666 R 0.5950 F1 0.3682 BA 0.6255 | 13.2 s (train 11.7 s)
+2026-12-10 14:47:51,683 [epoch 13 val] eval mode: model.training=False, grad_enabled=False
+2026-12-10 14:47:53,076 epoch 13 | lr 6.55e-04 | train loss 0.6022 acc 0.6571 | val loss 0.5045 (balanced 0.7043) acc 0.7493 P 0.3146 R 0.3762 F1 0.3427 BA 0.6020 | 13.1 s (train 11.7 s)
+2026-12-10 14:48:04,850 [epoch 14 val] eval mode: model.training=False, grad_enabled=False
+2026-12-10 14:48:06,262 epoch 14 | lr 6.05e-04 | train loss 0.5999 acc 0.6624 | val loss 0.6581 (balanced 0.6242) acc 0.5617 P 0.2497 R 0.7601 F1 0.3759 BA 0.6400 | 13.2 s (train 11.8 s)
+2026-12-10 14:48:18,048 [epoch 15 val] eval mode: model.training=False, grad_enabled=False
+2026-12-10 14:48:19,476 epoch 15 | lr 5.53e-04 | train loss 0.5945 acc 0.6733 | val loss 0.7597 (balanced 0.6403) acc 0.5070 P 0.2400 R 0.8484 F1 0.3741 BA 0.6418 | 13.2 s (train 11.8 s)
+2026-12-10 14:48:31,333 [epoch 16 val] eval mode: model.training=False, grad_enabled=False
+2026-12-10 14:48:32,753 epoch 16 | lr 5.01e-04 | train loss 0.5908 acc 0.6700 | val loss 0.6625 (balanced 0.6266) acc 0.5747 P 0.2534 R 0.7447 F1 0.3782 BA 0.6418 | 13.3 s (train 11.9 s)
+2026-12-10 14:48:44,538 [epoch 17 val] eval mode: model.training=False, grad_enabled=False
+2026-12-10 14:48:45,932 epoch 17 | lr 4.48e-04 | train loss 0.5880 acc 0.6720 | val loss 0.4882 (balanced 0.6422) acc 0.7583 P 0.3371 R 0.4050 F1 0.3679 BA 0.6188 | 13.2 s (train 11.8 s)
+2026-12-10 14:48:57,643 [epoch 18 val] eval mode: model.training=False, grad_enabled=False
+2026-12-10 14:48:59,096 epoch 18 | lr 3.97e-04 | train loss 0.5829 acc 0.6801 | val loss 0.7050 (balanced 0.6187) acc 0.5457 P 0.2518 R 0.8196 F1 0.3852 BA 0.6538 | 13.2 s (train 11.7 s)
+2026-12-10 14:49:10,886 [epoch 19 val] eval mode: model.training=False, grad_enabled=False
+2026-12-10 14:49:12,296 epoch 19 | lr 3.46e-04 | train loss 0.5768 acc 0.6843 | val loss 0.7007 (balanced 0.6187) acc 0.5543 P 0.2551 R 0.8157 F1 0.3887 BA 0.6576 | 13.2 s (train 11.8 s)
+2026-12-10 14:49:24,006 [epoch 20 val] eval mode: model.training=False, grad_enabled=False
+2026-12-10 14:49:25,412 epoch 20 | lr 2.97e-04 | train loss 0.5755 acc 0.6809 | val loss 0.6441 (balanced 0.6094) acc 0.6000 P 0.2708 R 0.7697 F1 0.4006 BA 0.6670 | 13.1 s (train 11.7 s)
+2026-12-10 14:49:37,143 [epoch 21 val] eval mode: model.training=False, grad_enabled=False
+2026-12-10 14:49:38,540 epoch 21 | lr 2.51e-04 | train loss 0.5684 acc 0.6918 | val loss 0.5645 (balanced 0.6201) acc 0.6697 P 0.2848 R 0.5969 F1 0.3856 BA 0.6409 | 13.1 s (train 11.7 s)
+2026-12-10 14:49:50,177 [epoch 22 val] eval mode: model.training=False, grad_enabled=False
+2026-12-10 14:49:51,545 epoch 22 | lr 2.07e-04 | train loss 0.5661 acc 0.6908 | val loss 0.6941 (balanced 0.6246) acc 0.5530 P 0.2482 R 0.7754 F1 0.3760 BA 0.6408 | 13.0 s (train 11.6 s)
+2026-12-10 14:50:03,163 [epoch 23 val] eval mode: model.training=False, grad_enabled=False
+2026-12-10 14:50:04,544 epoch 23 | lr 1.66e-04 | train loss 0.5587 acc 0.6992 | val loss 0.6580 (balanced 0.6022) acc 0.5913 P 0.2707 R 0.7985 F1 0.4043 BA 0.6731 | 13.0 s (train 11.6 s)
+2026-12-10 14:50:16,205 [epoch 24 val] eval mode: model.training=False, grad_enabled=False
+2026-12-10 14:50:17,608 epoch 24 | lr 1.29e-04 | train loss 0.5555 acc 0.6994 | val loss 0.5946 (balanced 0.6049) acc 0.6590 P 0.2912 R 0.6718 F1 0.4063 BA 0.6640 | 13.1 s (train 11.7 s)
+2026-12-10 14:50:29,257 [epoch 25 val] eval mode: model.training=False, grad_enabled=False
+2026-12-10 14:50:30,670 epoch 25 | lr 9.59e-05 | train loss 0.5554 acc 0.6989 | val loss 0.5981 (balanced 0.6020) acc 0.6490 P 0.2899 R 0.7044 F1 0.4107 BA 0.6709 | 13.1 s (train 11.6 s)
+2026-12-10 14:50:42,359 [epoch 26 val] eval mode: model.training=False, grad_enabled=False
+2026-12-10 14:50:43,791 epoch 26 | lr 6.73e-05 | train loss 0.5517 acc 0.7062 | val loss 0.6801 (balanced 0.6098) acc 0.5767 P 0.2634 R 0.8004 F1 0.3964 BA 0.6650 | 13.1 s (train 11.7 s)
+2026-12-10 14:50:55,555 [epoch 27 val] eval mode: model.training=False, grad_enabled=False
+2026-12-10 14:50:56,978 epoch 27 | lr 4.35e-05 | train loss 0.5475 acc 0.7050 | val loss 0.6159 (balanced 0.6079) acc 0.6363 P 0.2841 R 0.7198 F1 0.4074 BA 0.6693 | 13.2 s (train 11.8 s)
+2026-12-10 14:51:08,842 [epoch 28 val] eval mode: model.training=False, grad_enabled=False
+2026-12-10 14:51:10,241 epoch 28 | lr 2.48e-05 | train loss 0.5457 acc 0.7108 | val loss 0.6585 (balanced 0.6055) acc 0.5997 P 0.2715 R 0.7754 F1 0.4022 BA 0.6691 | 13.3 s (train 11.9 s)
+2026-12-10 14:51:21,991 [epoch 29 val] eval mode: model.training=False, grad_enabled=False
+2026-12-10 14:51:23,456 epoch 29 | lr 1.11e-05 | train loss 0.5472 acc 0.7105 | val loss 0.6464 (balanced 0.6030) acc 0.6113 P 0.2774 R 0.7716 F1 0.4081 BA 0.6746 | 13.2 s (train 11.7 s)
+2026-12-10 14:51:35,274 [epoch 30 val] eval mode: model.training=False, grad_enabled=False
+2026-12-10 14:51:36,651 epoch 30 | lr 2.84e-06 | train loss 0.5509 acc 0.7034 | val loss 0.6623 (balanced 0.6080) acc 0.5967 P 0.2708 R 0.7812 F1 0.4022 BA 0.6695 | 13.2 s (train 11.8 s)
+2026-12-10 14:51:38,930 Loaded best.pt (epoch 29)
+2026-12-10 14:51:38,931 [full val] eval mode: model.training=False, grad_enabled=False
+2026-12-10 14:52:03,429 Threshold 0.9396 chosen on validation by rule: highest precision (no target reached), at least 50 images predicted edible
+2026-12-10 14:52:03,445 val @ chosen threshold 0.9396: P 0.6667 R 0.0182 F1 0.0354 BA 0.5081 acc 0.8278 (66 called edible)
+2026-12-10 14:52:03,445 val @ default threshold 0.5000: P 0.2631 R 0.7270 F1 0.3863 BA 0.6493 acc 0.5986 (6683 called edible)
+2026-12-10 14:52:04,340 [full test] eval mode: model.training=False, grad_enabled=False
+2026-12-10 14:52:28,894 test @ chosen threshold 0.9396: P 0.6515 R 0.0178 F1 0.0346 BA 0.5079 acc 0.8277 (66 called edible)
+2026-12-10 14:52:28,894 test @ default threshold 0.5000: P 0.2605 R 0.7237 F1 0.3831 BA 0.6458 acc 0.5950 (6718 called edible)
+2026-12-10 14:52:28,914 Per-category predictions:
+split threshold_name  threshold             category  images  called_edible  called_not_edible  fraction_called_edible
+  val         chosen   0.939637               edible    2418             44               2374                0.018197
+  val         chosen   0.939637 conditionally_edible    8259             17               8242                0.002058
+  val         chosen   0.939637            poisonous    3071              4               3067                0.001303
+  val         chosen   0.939637               deadly     166              1                165                0.006024
+  val        default   0.500000               edible    2418           1758                660                0.727047
+  val        default   0.500000 conditionally_edible    8259           4173               4086                0.505267
+  val        default   0.500000            poisonous    3071            705               2366                0.229567
+  val        default   0.500000               deadly     166             47                119                0.283133
+ test         chosen   0.939637               edible    2418             43               2375                0.017783
+ test         chosen   0.939637 conditionally_edible    8259             22               8237                0.002664
+ test         chosen   0.939637            poisonous    3071              1               3070                0.000326
+ test         chosen   0.939637               deadly     167              0                167                0.000000
+ test        default   0.500000               edible    2418           1750                668                0.723739
+ test        default   0.500000 conditionally_edible    8259           4243               4016                0.513743
+ test        default   0.500000            poisonous    3071            693               2378                0.225659
+ test        default   0.500000               deadly     167             32                135                0.191617
+2026-12-10 14:52:30,115 Done. Trained 7.1 minutes; outputs in C:\Users\secre\Documents\UNCC\Classes\Machine Learning\ECGR-4105_MushroomProject\results\cnn_scratch\20261210-1444_full30
