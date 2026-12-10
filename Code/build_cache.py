@@ -3,7 +3,11 @@
 For each of train, val, test: <split>_224.npy, <split>_64.npy (N, H, W, 3) and
 <split>_labels.npy, in the row order of Dataset/splits/<split>.csv. val_monitor is
 not duplicated: val_monitor_idx.npy holds its row numbers within val.
+
+    python Code/build_cache.py              # train, val, test
+    python Code/build_cache.py train_full   # only the named split(s)
 """
+import sys
 from concurrent.futures import ThreadPoolExecutor
 
 import numpy as np
@@ -40,7 +44,7 @@ def load(relative_path):
 
 
 CACHE.mkdir(exist_ok=True)
-for split in ("train", "val", "test"):
+for split in sys.argv[1:] or ("train", "val", "test"):
     df = pd.read_csv(SPLITS / f"{split}.csv")
     arrays = [np.lib.format.open_memmap(CACHE / f"{split}_{s}.npy", mode="w+",
                                         dtype=np.uint8, shape=(len(df), s, s, 3))
@@ -56,8 +60,9 @@ for split in ("train", "val", "test"):
     print(f"{split}: {len(cut)} files look truncated", cut[:10])
     np.save(CACHE / f"{split}_labels.npy", df["label"].to_numpy(np.int64))
 
-val = pd.read_csv(SPLITS / "val.csv")
-monitor = pd.read_csv(SPLITS / "val_monitor.csv")
-row = pd.Series(val.index, index=val["filepath"])
-np.save(CACHE / "val_monitor_idx.npy", row[monitor["filepath"]].to_numpy())
+if "val" in (sys.argv[1:] or ("val",)):
+    val = pd.read_csv(SPLITS / "val.csv")
+    monitor = pd.read_csv(SPLITS / "val_monitor.csv")
+    row = pd.Series(val.index, index=val["filepath"])
+    np.save(CACHE / "val_monitor_idx.npy", row[monitor["filepath"]].to_numpy())
 print("Cache written to", CACHE)

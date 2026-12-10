@@ -224,7 +224,7 @@ def choose_threshold(labels, probs):
     return float(thresholds[best]), "highest precision (no target reached)", None
 
 
-def train_one_epoch(model, loader, optimizer, scaler, scheduler, device):
+def train_one_epoch(model, loader, optimizer, scaler, scheduler, device, weight=None):
     model.train()  # every layer trains, BatchNorm statistics included
     assert all(m.training for m in model.modules())
     total_loss, correct, n = 0.0, 0, 0
@@ -233,7 +233,7 @@ def train_one_epoch(model, loader, optimizer, scaler, scheduler, device):
         optimizer.zero_grad(set_to_none=True)
         with torch.autocast(device.type, dtype=torch.float16, enabled=device.type == "cuda"):
             logits = model(x)
-            loss = nn.functional.cross_entropy(logits, y)
+            loss = nn.functional.cross_entropy(logits, y, weight=weight)
         scaler.scale(loss).backward()
         scale_before = scaler.get_scale()
         scaler.step(optimizer)
@@ -247,6 +247,13 @@ def train_one_epoch(model, loader, optimizer, scaler, scheduler, device):
     return total_loss / n, correct / n
 
 
+def class_weights(labels, device):
+    """Inverse class frequency, scaled so a balanced set gets weight 1 for both classes:
+    w_c = N / (2 * n_c). Lets the full, imbalanced training split count both classes equally."""
+    counts = np.bincount(labels, minlength=2)
+    return torch.tensor(len(labels) / (2 * counts), dtype=torch.float32, device=device)
+
+
 def train(args, run_dir, data, device):
     """Train a CNN from scratch. Saves best.pt and returns history and summary."""
 
@@ -258,10 +265,14 @@ def train(args, run_dir, data, device):
         torch.cuda.manual_seed_all(args.seed)
 
     train_loader = make_loader(
-        CachedImages("train", data["train_idx"], TRAIN_TRANSFORM),
+        CachedImages(args.train_split, data["train_idx"], TRAIN_TRANSFORM),
         args,
         shuffle=True
     )
+    weight = None
+    if args.class_weights:
+        weight = class_weights(train_loader.dataset.labels, device)
+        log.info("Class weights (not edible, edible): %s", weight.tolist())
 
     monitor_loader = make_loader(
         CachedImages("val", data["monitor_idx"], EVAL_TRANSFORM),
@@ -321,7 +332,8 @@ def train(args, run_dir, data, device):
             optimizer,
             scaler,
             scheduler,
-            device
+            device,
+            weight
         )
 
         train_seconds = time.perf_counter() - tick
@@ -402,20 +414,21 @@ def train(args, run_dir, data, device):
     return {
         "history": history,
         "param_counts": {"cnn": counts},
+        "class_weights": None if weight is None else weight.tolist(),
         "best_epoch": best_epoch,
         "best_val_monitor_balanced_accuracy": best_score,
         "minutes_trained": (time.perf_counter() - start) / 60
     }
 
 
-def plot_curves(history, path):
+def plot_curves(history, path, train_label="train (50/50)"):
     """Lecture 3: train vs. validation curves to diagnose under- and overfitting."""
     epochs = [r["epoch"] for r in history]
     fig, axes = plt.subplots(1, 2, figsize=(12, 4.5))
-    panels = (("Loss", [("train_loss", "train (50/50)", "-"),
+    panels = (("Loss", [("train_loss", train_label, "-"),
                         ("val_loss", "validation (real mix)", "-"),
                         ("val_balanced_loss", "validation, class-balanced", "--")]),
-              ("Accuracy", [("train_accuracy", "train (50/50)", "-"),
+              ("Accuracy", [("train_accuracy", train_label, "-"),
                             ("val_accuracy", "validation (real mix)", "-"),
                             ("val_balanced_accuracy", "validation, balanced", "--")]))
     for ax, (title, lines) in zip(axes, panels):
@@ -532,6 +545,8 @@ def evaluate(args, run_dir, data, device):
 def append_run_row(args, run_dir, metrics):
     test = metrics["test"]["at"]
     row = {"run_folder": run_dir.relative_to(REPO).as_posix(), "smoke": args.smoke,
+           "train_split": args.train_split, "class_weights": args.class_weights,
+           "train_images": metrics["config"]["image_counts"]["train"],
            "batch_size": args.batch_size, "dropout": args.dropout,
            "model": "cnn_scratch", "epochs_max": args.epochs,
            "epochs_run": len(metrics["history"]), "lr": args.lr,
@@ -564,6 +579,10 @@ def parse_args():
     p.add_argument("--patience", type=int, default=8)
     p.add_argument("--workers", type=int, default=4)
     p.add_argument("--seed", type=int, default=42)
+    p.add_argument("--train-split", default="train",
+                   help="training split: train (balanced 10k) or train_full (whole 70%% pool)")
+    p.add_argument("--class-weights", action="store_true",
+                   help="weight the loss by inverse class frequency of the training split")
     p.add_argument("--smoke", action="store_true",
                    help="1 epoch on 500 images and small val/test slices")
     args = p.parse_args()
@@ -594,7 +613,7 @@ def main():
 
     data = {}
     for split in ("train", "val", "test"):
-        data[f"{split}_df"] = load_split(split)
+        data[f"{split}_df"] = load_split(args.train_split if split == "train" else split)
         data[f"{split}_idx"] = np.arange(len(data[f"{split}_df"]))
     data["monitor_idx"] = np.load(CACHE / "val_monitor_idx.npy")
     if args.smoke:
@@ -616,12 +635,15 @@ def main():
             log.warning("CUDA out of memory: restarting with batch size %d", args.batch_size)
         torch.cuda.empty_cache()  # outside `except`, so the failed model is released
 
-    plot_curves(trained["history"], run_dir / "training_curves.png")
+    plot_curves(trained["history"], run_dir / "training_curves.png",
+                "train (50/50)" if args.train_split == "train"
+                else f"train ({args.train_split}, real mix)")
     config = {**vars(args), "model": "CustomCNN, 5 conv blocks, random init, 2-output head",
               "optimizer": "AdamW, all layers, single phase",
               "schedule": "cosine over all epochs, per batch",
               "train_transform": str(TRAIN_TRANSFORM), "eval_transform": str(EVAL_TRANSFORM),
               "normalize_mean": IMAGENET_MEAN, "normalize_std": IMAGENET_STD,
+              "train_class_weights": trained["class_weights"],
               "image_counts": sizes, "device": gpu, "torch": torch.__version__}
     metrics = {"config": config, **trained, **evaluate(args, run_dir, data, device)}
     (run_dir / "metrics.json").write_text(json.dumps(metrics, indent=2))

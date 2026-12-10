@@ -7,7 +7,8 @@ its most dangerous category.
 70/15/15 split of the remaining files, stratified by category. Only training is
 then balanced: 5,000 edible + 5,000 not edible (every training-split Deadly image,
 the rest 50/50 Poisonous and Conditionally Edible). Validation and test keep the
-real proportions. val_monitor is a fixed ~3,000-image stratified subsample of
+real proportions. train_full is the whole 70% training pool at real proportions
+(train is a subset of it), for full-data runs with a class-weighted loss. val_monitor is a fixed ~3,000-image stratified subsample of
 validation for per-epoch checks. Paths are stored relative to Classes/.
 """
 import hashlib
@@ -60,15 +61,19 @@ train = pd.concat([
     sample("conditionally_edible", remaining // 2),
 ]).sample(frac=1, random_state=SEED)
 
+train_full = pool.sample(frac=1, random_state=SEED)
 val_monitor, _ = train_test_split(val, train_size=MONITOR_SIZE, stratify=val["category"],
                                   random_state=SEED)
 
-assert not (set(train.filepath) & set(val.filepath) | set(train.filepath) & set(test.filepath)
+assert set(train.filepath) <= set(train_full.filepath)
+assert not (set(train_full.filepath) & set(val.filepath)
+            | set(train_full.filepath) & set(test.filepath)
+            | set(train.filepath) & set(val.filepath) | set(train.filepath) & set(test.filepath)
             | set(val.filepath) & set(test.filepath))
 
 out = REPO / "Dataset" / "splits"
 out.mkdir(exist_ok=True)
-splits = {"train": train, "val": val, "val_monitor": val_monitor, "test": test}
+splits = {"train": train, "train_full": train_full, "val": val, "val_monitor": val_monitor, "test": test}
 for name, part in splits.items():
     part.to_csv(out / f"{name}.csv", index=False, lineterminator="\n")  # same bytes on every OS
 print(pd.DataFrame({n: p["category"].value_counts() for n, p in splits.items()}))
