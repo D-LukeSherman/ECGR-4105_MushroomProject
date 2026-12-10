@@ -1,6 +1,7 @@
 # Mushroom Toxicity Classifier (ECGR 4105)
 
 Binary image classification: **edible (1)** vs **not edible (0)**. Conditionally edible, poisonous and deadly mushrooms all count as not edible.
+Dataset found here: https://www.kaggle.com/datasets/zedsden/mushroom-classification-dataset
 
 ## Local setup
 
