@@ -124,8 +124,35 @@ Run `20261203-1659_4class` (best epoch 9, 4.7 minutes): test recall 0.071 at pre
 vs. 0.703. No clear gain. Class-balanced validation loss is lowest at epoch 6 (0.548), then
 rises while train loss keeps falling. Full table: `results/comparison_2class_vs_4class.md`.
 
+## Full-data run: `20261210-1526_fulldata`
+
+Baseline settings, `--train-split train_full --class-weights`. Early-stopped, best epoch 7.
+
+| Test set (13,915) | CNN, 10k | CNN, full | EfficientNet, 10k | EfficientNet, full |
+|---|---|---|---|---|
+| Average precision (edible) | 0.350 | 0.519 | 0.707 | **0.876** |
+| Threshold 0.5: precision / recall | 0.261 / 0.724 | 0.396 / 0.712 | 0.465 / 0.846 | 0.692 / 0.860 |
+| Threshold 0.5: F1 / balanced accuracy | 0.383 / 0.646 | 0.509 / 0.742 | 0.600 / 0.820 | 0.767 / 0.890 |
+| Chosen threshold: rule | no target | no target | precision >= 0.95 | precision >= 0.95 |
+| Chosen threshold: precision / recall | 0.652 / 0.018 | 0.855 / 0.019 | 0.944 / 0.069 | 0.948 / 0.481 |
+| Training time | 7.1 min | 49.1 min | 4.5 min | 19.1 min |
+
+"10k" = balanced 10k subset, unweighted loss. "full" = all 64,933 training images with the
+class-weighted loss. Both things changed at once, so the gain is from more data plus weighting
+together, not from data size alone. Validation and test sets are identical across all four runs.
+
+At the 0.95 precision target, recall went from 6.9% to 48.1%: 1,226 test images called edible
+instead of 177. Of the wrong edible calls, 55 are conditionally edible, 9 poisonous, 0 deadly
+(baseline: 10, 0, 0). Chosen after seeing the 10k results; it was already planned in CLAUDE.md.
+
 ## Change log
 
+- **2026-12-10:** added a full-data option. `make_splits.py` also writes `train_full.csv`, the
+  whole 70% training pool at real proportions (64,933: 11,283 edible, 53,650 not edible; the 10k
+  `train` is a subset). The other split files are unchanged byte for byte.
+  `build_cache.py train_full` caches it (9.8 GB at 224x224). New flags: `--train-split train_full`
+  and `--class-weights` (loss weights N / (2 n_c): 0.605 not edible, 2.877 edible). Defaults
+  (`train`, no weights) reproduce the earlier runs. Results in the full-data section above. Full-data run `fulldata` uses the baseline settings otherwise.
 - **2026-12-03:** added the 4-class variant and its first run (above). It was designed after
   the baseline's test results had been seen. The baseline script and its run are unchanged.
 

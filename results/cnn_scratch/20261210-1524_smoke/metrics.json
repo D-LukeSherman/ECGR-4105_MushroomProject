@@ -1,0 +1,141 @@
+{
+  "config": {
+    "name": "smoke",
+    "batch_size": 64,
+    "dropout": 0.2,
+    "epochs": 1,
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "patience": 8,
+    "workers": 4,
+    "seed": 42,
+    "train_split": "train",
+    "class_weights": true,
+    "smoke": true,
+    "model": "CustomCNN, 5 conv blocks, random init, 2-output head",
+    "optimizer": "AdamW, all layers, single phase",
+    "schedule": "cosine over all epochs, per batch",
+    "train_transform": "Compose(\n      RandomResizedCrop(size=(224, 224), scale=(0.6, 1.0), ratio=(0.75, 1.3333333333333333), interpolation=bilinear, antialias=True)\n      RandomHorizontalFlip(p=0.5)\n      ColorJitter(brightness=(0.8, 1.2), contrast=(0.8, 1.2), saturation=(0.8, 1.2), hue=(-0.02, 0.02))\n      ToDtype(scale=True)\n      Normalize(mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225], inplace=False)\n)",
+    "eval_transform": "Compose(\n      ToDtype(scale=True)\n      Normalize(mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225], inplace=False)\n)",
+    "normalize_mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "normalize_std": [
+      0.229,
+      0.224,
+      0.225
+    ],
+    "train_class_weights": [
+      1.0,
+      1.0
+    ],
+    "image_counts": {
+      "train": 500,
+      "monitor": 200,
+      "val": 500,
+      "test": 500
+    },
+    "device": "NVIDIA GeForce RTX 4060",
+    "torch": "2.15.0+cu134"
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "lr": 0.001,
+      "train_loss": 0.7871494317054748,
+      "train_accuracy": 0.492,
+      "val_loss": 0.7746195197105408,
+      "val_balanced_loss": 0.6995656490325928,
+      "val_accuracy": 0.22,
+      "val_precision": 0.17989417989417988,
+      "val_recall": 0.9714285714285714,
+      "val_f1": 0.30357142857142855,
+      "val_balanced_accuracy": 0.516017316017316,
+      "train_seconds": 18.46063839999988,
+      "seconds": 25.92396319999534
+    }
+  ],
+  "param_counts": {
+    "cnn": {
+      "total": 1571586,
+      "trainable": 1571586
+    }
+  },
+  "class_weights": [
+    1.0,
+    1.0
+  ],
+  "best_epoch": 1,
+  "best_val_monitor_balanced_accuracy": 0.516017316017316,
+  "minutes_trained": 0.43236311166656377,
+  "chosen_threshold": 0.5951690673828125,
+  "threshold_rule": "highest precision (no target reached)",
+  "precision_target_used": null,
+  "min_predicted_edible": 50,
+  "val": {
+    "loss": 0.7710713148117065,
+    "average_precision": 0.23539490172891822,
+    "at": {
+      "chosen": {
+        "threshold": 0.5951690673828125,
+        "accuracy": 0.742,
+        "precision": 0.23076923076923078,
+        "recall": 0.20689655172413793,
+        "f1": 0.21818181818181817,
+        "balanced_accuracy": 0.5308090506804709,
+        "predicted_edible": 78,
+        "tp": 18,
+        "fp": 60,
+        "fn": 69,
+        "tn": 353
+      },
+      "default": {
+        "threshold": 0.5,
+        "accuracy": 0.226,
+        "precision": 0.1794871794871795,
+        "recall": 0.9655172413793104,
+        "f1": 0.3027027027027027,
+        "balanced_accuracy": 0.5178675795274276,
+        "predicted_edible": 468,
+        "tp": 84,
+        "fp": 384,
+        "fn": 3,
+        "tn": 29
+      }
+    }
+  },
+  "test": {
+    "loss": 0.7749788761138916,
+    "average_precision": 0.2166455457680453,
+    "at": {
+      "chosen": {
+        "threshold": 0.5951690673828125,
+        "accuracy": 0.752,
+        "precision": 0.23943661971830985,
+        "recall": 0.19540229885057472,
+        "f1": 0.2151898734177215,
+        "balanced_accuracy": 0.5323258467618491,
+        "predicted_edible": 71,
+        "tp": 17,
+        "fp": 54,
+        "fn": 70,
+        "tn": 359
+      },
+      "default": {
+        "threshold": 0.5,
+        "accuracy": 0.2,
+        "precision": 0.177319587628866,
+        "recall": 0.9885057471264368,
+        "f1": 0.30069930069930073,
+        "balanced_accuracy": 0.5112020261055913,
+        "predicted_edible": 485,
+        "tp": 86,
+        "fp": 399,
+        "fn": 1,
+        "tn": 14
+      }
+    }
+  }
+}
